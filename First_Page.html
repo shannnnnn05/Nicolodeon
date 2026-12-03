@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>WelCumming Page</title>
+</head>
+<style>
+
+    body{
+        align-items: center;
+        margin:0; 
+        padding: 0; 
+        display: flex; 
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+        background-image: linear-gradient(to bottom, lightblue 50%, rgb(112, 66, 185));
+    }
+
+    header{
+    background-image: linear-gradient(to bottom,rgb(112, 66, 185), lightblue 80%);
+    text-align: center; 
+    padding: 20px; 
+    width: 100%;
+    transition: color 0.ms ease;
+    color:pink;
+    }
+
+button{
+    border-radius: 10px;
+    font-weight: bold;
+    border-radius: 25px;
+    background-image: linear-gradient( rgb(112, 66, 185),lightblue 50%, rgb(112, 66, 185));
+    color:black;
+    font-family:Verdana, Geneva, Tahoma, sans-serif; 
+    font-weight: bold;
+    text-align: center; 
+    padding: 20px; 
+    width: 930px;
+    transition: color 0.3s ease;
+    align-content: center;
+    font-size: 20px;
+    padding: 10px;
+    }
+
+    button:hover{
+        color:white;
+        background-image: linear-gradient(rgb(141, 170, 224) ,rgb(112, 66, 185), rgb(141, 170, 224));
+    }
+    button:active{
+        background-color: black;
+    }
+    #links{
+    justify-content: right;
+    padding-right: 70%;
+}
+#pic img{
+    border-style: solid;
+    border-radius: 10px;
+    height: 230px;
+    width: 230px;
+    padding-right:0;
+    transition: 40ms all ease ;
+    object-fit: fill;
+    background-size: cover;
+    animation: 2s linear 0s infinite running pic;
+}
+
+#pic img:hover{
+    gap: 5px;
+    border-radius: 120px;
+    border-color: slateblue;
+    transform: scale(1.04);
+}
+
+.web:hover{
+    color:bisque;
+}
+</style>
+<body>
+
+    <header>
+
+    <h1><i>NICOLODEON</i></h1>
+    </header>
+    <hr style="color: darkred; padding-top: 0%; margin-bottom: 0%;">
+
+    <hr style="width: 100%;">
+    <h1 class= "h" style="font-family:Arial, Helvetica, sans-serif; font-weight:bold; -webkit-text-stroke: 1px black;">WEB DEVELOPERS</h1>
+    <div class="Photo" id="pic">
+    <img src="Photo/P16.jpg" alt="P1"; title="Kristian">
+    <img src="Photo/P14.jpg" alt="P2"; title="Nicole">
+    <img src="Photo/P22.jpg" alt="P3"; title="I love You😚">
+    <img src="Photo/P19.jpg" alt="P4"; title="Ka sexy lamang san misis ko😚">
+    </div>
+    <br>
+    <section>
+        <a href="LOVEEE.html" class="click"><button>CLICK ME</button></a>
+    </section>
+    
+    <div id="links">
+        <hr class="web"style ="width: 440%; border-color: black;">
+        <section>
+            <h1>Contact us</h1>
+                <a href="https://www.gmail.com";>
+                    <li>kristianocsoma@gmail.com</li>
+                    <br>
+                        <a href="https://www.facebook.com/kristian.lim.amosco";>
+                    <li>KristianLimPogi</li>
+                <address>
+                    <li><p>#835 Mahingan Balogo, Sorsogon City</p></li>
+                </address>
+        </section>
+    </div>
+    
+    
+</body>
+</html>

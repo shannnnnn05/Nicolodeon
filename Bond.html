@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bond Page</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: blueviolet;
+            font-family: cursive;
+        }
+
+        body:hover{
+            background-image: linear-gradient(to left,blueviolet, blue);
+        }
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.3s ease;
+            width: 600px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            background-image: linear-gradient(to right, violet, lightblue);
+        }
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        button {
+            background-color: #e25310;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #380bda;
+        }
+        .exit-button {
+            color: black;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .exit-button:hover {
+            transform: scale(1.05);
+            cursor: pointer;    
+        }
+        .question-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page active" id="page-relation">
+    <h1>Relation</h1>
+    <div class="question-group">
+        <label for="relation">What relation do you have with Kristian/Shan?</label>
+        <input type="text" id="relation" placeholder="Relation" required>
+    </div>
+    <button onclick="nextPage('page-relation', 'page-funny')">Next</button>
+</div>
+
+<div class="page" id="page-funny">
+    <h1>Funny Moment</h1>
+    <div class="question-group">
+        <label for="funny_moment">Describe a funny moment together:</label>
+        <textarea id="funny_moment" placeholder="Funny moment" required></textarea>
+    </div>
+    <button onclick="nextPage('page-funny', 'page-bond')">Next</button>
+</div>
+
+<div class="page" id="page-bond">
+    <h1>Bond with Shan</h1>
+    <div class="question-group">
+        <label for="bond">What bond do you want to do with Shan?</label>
+        <select id="bond" required>
+            <option value="">Select an option</option>
+            <option value="Guitar session">Guitar session</option>
+            <option value="Basketball">Basketball</option>
+            <option value="ML">ML</option>
+            <option value="Salsal">Salsal</option>
+            <option value="Kastahan">Kastahan</option>
+            <option value="Programming">Programming</option>
+            <option value="Late night walk">Late night walk</option>
+            <option value="Hang out in Pier">Hang out in Pier</option>
+        </select>
+    </div>
+    <button onclick="nextPage('page-bond', 'page-time')">Next</button>
+</div>
+
+<div class="page" id="page-time">
+    <h1>Time</h1>
+    <div class="question-group">
+        <label for="time">What time?</label>
+        <select id="time" required>
+            <option value="">Select an option</option>
+            <option value="Morning">Morning</option>
+            <option value="Tonight">Tonight</option>
+            <option value="Tomorrow">Tomorrow</option>
+        </select>
+    </div>
+    <button onclick="nextPage('page-time', 'page-meet')">Next</button>
+</div>
+
+<div class="page" id="page-meet">
+    <h1>Meeting Place</h1>
+    <div class="question-group">
+        <label for="meet_place">Where do you want to meet?</label>
+        <input type="text" id="meet_place" placeholder="Meeting place" required>
+    </div>
+    <button onclick="generateMessage()">Finish</button>
+</div>
+
+<div class="page" id="page-final">
+    <h1>Summary & Message</h1>
+    <div id="summary"></div>
+    <hr>
+    <a href="#" class="exit-button" onclick="reset()">Exit</a>
+</div>
+
+<script>
+  window.onload = () => {showPage('page-relation');};
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function nextPage(currentId, nextId) {
+    const currentPage = document.getElementById(currentId);
+    const inputs = currentPage.querySelectorAll('input, textarea, select');
+    for (let input of inputs) {
+        if (!input.checkValidity() || input.value.trim() === '') {
+            alert('Please answer all questions.');
+            return;
+        }
+    }
+    showPage(nextId);
+  }function generateMessage() {
+
+    const relation = document.getElementById('relation').value.trim();
+    const funny = document.getElementById('funny_moment').value.trim();
+    const bond = document.getElementById('bond').value;
+    const time = document.getElementById('time').value;
+    const meetPlace = document.getElementById('meet_place').value.trim();
+
+    if (!relation || !funny || !bond || !time || !meetPlace) {
+      alert('Please answer all questions.');return;
+    }
+
+    const message = `Hello! can't wait to see you at ${meetPlace} to do ${bond} (${time}).\n\nHere's a summary of your answers:\n\n` +
+      `Relation: ${relation}\n` +
+      `Funny Moment: ${funny}\n` +
+      `Bond with Shan: ${bond}\n` +
+      `Time: ${time}\n` +
+      `Meeting Place: ${meetPlace}\n\nThank you!!`;
+
+    document.getElementById('summary').innerText = message;
+    showPage('page-final');
+  }
+
+  function reset() {
+    document.querySelectorAll('input, textarea, select').forEach(el => el.value='');
+    window.location.href='LOVEEE.html';
+  }
+</script>
+
+</body>
+</html>

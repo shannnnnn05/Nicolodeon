@@ -1,0 +1,306 @@
+* {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(burlywood, white, burlywood);
+    background-size: cover;
+    background-blend-mode: normal;
+    color: white;
+  }
+  body h1{
+    transition: 0.7s ease;
+  }
+  body h1:hover{
+    color:black;
+    transform: scale(0.3s);
+  }
+
+  .container {
+    max-width: fit-content;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: rgba(207, 29, 154, 0.1);
+    border-radius: 10px;
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .container.show {
+    display: block;
+    opacity: 1;
+  }
+  
+  nav {
+    display: none;
+  }
+  nav.show {
+    display: block;
+  }
+  
+  nav ul {
+    border-radius: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    background-image: linear-gradient(to top, white,#24c4ec);
+    padding: 10px 0;
+  }
+   nav ul:hover{
+    background-image: linear-gradient(to bottom, #24c4ec, white);
+   } 
+  nav ul li {
+    display: inline-block;
+    margin: 0 10px;
+  }
+  nav a {
+    text-decoration: none;
+    color:maroon ;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+  nav a:hover {
+    border-radius: 20px;
+    color:black;
+  }
+
+  .content-section {
+    margin-left: auto;
+    padding: 20px;
+    margin-top: 20px;
+    content:normal;
+    object-fit: cover;
+    border-radius: 50px;
+    transform: scale(1.05);
+    opacity: 20px;
+    display: none;
+    transition: background-color 0.4s, transform 0.3s ease;
+  }
+  .content-section.show {
+    display: block;
+    opacity: 1;
+  }
+
+  .content-section:hover {
+    right: auto;
+    left:auto;
+    background: linear-gradient(to left, #00f, #8a2be2);
+    transform: translateX(-10px);
+  }
+
+  #proposalContainer {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 20px;
+  }
+
+  #datePreferences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .proposal-step {
+    display: none;
+    margin-bottom: 15px;
+  }
+  #mainContent{
+    max-width: 900px;
+    background-color:saddlebrown;
+
+  }
+  #mainContent :hover {
+    background-image: linear-gradient(to right, rgb(139, 69, 19),rgb(255, 255, 255));
+  }
+  #mainContent.container{
+    justify-content: center;
+    align-items: center;
+  }
+
+  #verificationPage {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    content: icon;
+    justify-content:center;
+    background-color:sienna;
+    border-radius: 50px;
+    text-align: center;
+    color: white;
+    transition: all 0.3s ease;
+  }
+  #verificationPage p{
+    color:black;
+    text-align: left;
+    transition: 0.7s ease;
+  }
+  #verificationPage p:hover{
+    color:white;
+    text-align: left;
+    transform: scale(0.3s);
+  }
+  #verificationPage:hover {
+  background-image: url(Photo/P20.jpg);
+  background-size: cover;
+  background-position: bottom;
+  align-items: center;
+  transform: scale(1.05);
+  }
+  #verificationPage input[type="text"] {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 20px;
+    border: 1px solid black;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #verificationPage button {
+    padding: 10px 20px;
+    background-color: #546585;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+  }
+  #verificationPage button:active{
+    background-color: black;
+    transform: scale(1.05);
+    
+  }
+
+  #photo h2{
+    color: white;
+    font-weight: bold;
+  }
+  #photo h2:hover{
+  color:black;
+  }
+  .photo-template img {
+    height: 120px;
+    width: 120px;
+    border-radius: 50%;
+    border: 2px solid black;
+    object-fit: fill;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .photo-template img:hover {
+    transform: scale(1.05);
+  }
+
+  #imgViewer {
+    display: none;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background-color:#00000081;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    flex-direction: column;
+    box-shadow: none;
+  }
+  #exitBut {
+    position: absolute;
+    top: 10px; 
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: red;
+    padding: 5px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+  #exitBut:hover {
+    transform: scale(1.05);
+  }
+  #imgViewer img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+  }
+
+  #anniversaryDate{
+    border-radius: 20px;
+  }
+  button[onclick="checkAnniversaryDate()"] {
+  background-color:black;
+  color:  white;
+  border-radius: 20px; 
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+  button[onclick="checkAnniversaryDate()"]:hover {
+  background-color: white;
+  color:black;
+  transform: scale(1.05);
+}
+
+
+  #gameActivity {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    min-height: 50px;
+  }
+
+  .loveBtn {
+    transition: transform 0.3s ease;
+  }
+  .loveBtn:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+  }
+
+  .game-btn {
+    margin: 10px 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #546585;
+    color: white;
+    cursor: pointer;
+    transition: color o.3 ease;
+    border-radius: 20px;
+  }
+  .game-btn:hover{
+    color:black;
+  }
+  .game-btn:hover {
+    background-color: #412579;
+  }
+
+  .AddPhoto{
+    color:hsl(0, 0%, 6%);
+    background-color:aquamarine;
+    border-radius: 15px;
+    width:80px;
+    height: 50px;
+    margin:37px;
+    font-size: large;
+    transition: transform (0.5s ease);
+    cursor: pointer;
+    border-style: hidden;
+  }
+  .AddPhoto:hover{
+    background: linear-gradient(to left, blue, aquamarine);
+  }
+  .AddPhoto:active{
+    color:white;
+    transform: scale(0.5s);
+  }

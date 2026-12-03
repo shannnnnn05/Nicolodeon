@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>NICOLODEON</title>
+  </head>
+<body>
+
+
+<div id="verificationPage">
+  <br>
+    <p>Enter your name:</p> 
+      <input type="text" id="verifyName" placeholder="Your Name" />
+        <hr style="color: aquamarine;">
+          <p>Enter your birthday:</p>
+        <input type="text" id="verifyBirth" placeholder="Your Birthday" />
+      <button onclick="verifyUser()">Verify and Enter</button>
+    <p id="verifyMessage"></p>
+</div>
+
+<div class="container" id="mainContent">
+  <div id="proposalContainer">
+    <h3>QUESTIONS</h3>
+      <div id="proposalWelcome"></div>
+        <div id="question1" class="proposal-step">
+          <p id="questionText">Hello, <span id="proposeName"></span>Would you mind if I ask you to go on a date Mahal?</p>
+        <button onclick="answerQuestion('Yes')">Yes</button>
+      <button onclick="answerQuestion('No')">No</button>
+    </div>
+  <hr style="color:chocolate">
+
+<div id="question2" class="proposal-step" >
+  <p>What kind of date do you like to do with me? (Select up to 5)</p>
+    <div id="datePreferences">
+      <button onclick="togglePreference('Beach date')">🏖️ Beach date</button>
+      <button onclick="togglePreference('Guitar date')">🎸 Guitar Session</button>
+      <button onclick="togglePreference('Date at the Park')">🌳 Park date</button>
+      <button onclick="togglePreference('Pier date')">🚢 Pier Date</button>
+      <button onclick="togglePreference('Roadtrip date')">🚗 Roadtrip</button>
+      <button onclick="togglePreference('StreetFood date')">🌮 Street Food</button>
+      <button onclick="togglePreference('Movie date')">🎬 Movie date</button>
+    </div>
+  <div>
+    Selected:<span id="selectedPreferences"></span>
+  </div>
+    <button onclick="nextToSetDate()">Next</button>
+</div>
+
+<div id="question3" class="proposal-step">
+  <p>Set a time and date for our special date:</p>
+  <input type="text" id="dateTimeInput" placeholder="e.g., August 15, 7:00 PM" required/>
+  <button onclick="nextToMeet()">Next</button>
+</div>
+
+<div id="question4" class="proposal-step">
+  <p>Where can we meet?</p>
+  <input type="text" id="meetPlace" placeholder="e.g., Cafe XYZ" required/>
+  <button onclick="finalizeProposal()">Finish</button>
+</div>
+
+<div id="finalSummary" style="display:none; margin-top:15px;">
+  <h4>Summary</h4>
+    <p>Hello, <span id="summaryName"></span>. See you at the <span id="summaryPlace"></span>. Can't wait for you to do:</p>
+      <ul id="summaryPreferences"></ul>
+        <p>on <span id="summaryDateTime"></span>.</p>
+        <p>Message from you:</p>
+      <textarea id="userMessage" required rows="3" style="width:100%;" ></textarea>
+    <button onclick="finishProposal()">Done</button>
+  </div>
+</div>
+
+<nav id="mainNav" class="show">
+    <ul>
+      <li><a href="#home" onclick="showSection('home');">Home</a></li>
+      <li><a href="#messages" onclick="showSection('messages');">Messages</a></li>
+      <li><a href="#photos" onclick="showSection('photos');">Photos</a></li>
+      <li><a href="#video" onclick="showSection('video');">Video</a></li>
+      <li><a href="#music" onclick="showSection('music');">Music</a></li>
+      <li><a href="#anniversary" onclick="showSection('anniversary');">Anniversary</a></li>
+      <li><a href="#settings" onclick="showSection('settings');">Settings</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="content-section show">
+    <h1 style="font-style:italic; font-family: Arial, Helvetica, sans-serif;">Welcome to <b>Nicolodeon</b>!</h1>
+    <h3>This is for you Mahal. I love you so much😊</h3>
+  </section>
+  
+  <hr style="color:chocolate">
+  <section id="messages" class="content-section">
+    <h2>Sweet Messages</h2>
+      <div class="message-template">
+        <p>Click the button below</p>
+        <button class="loveBtn" onclick="showMessage()" style="background-image: linear-gradient(to left, #47145f, #24c4ec); border: #9370DB; border-radius: 5px;">Click me Love</button>
+      </div>
+    <div id="loveMessage" style="margin-top:10px; font-size:1.2em; color:#fff; display:none;"></div>
+  </section>
+  <hr style="color:chocolate">
+
+  <section id="photos" class="content-section">
+    <h2>Photos</h2>
+      <div class="photo-template" style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <img src="Photo/p1.jpeg" alt="Photo 1" />
+      <img src="Photo/p2.jpeg" alt="Photo 2" />
+      <img src="Photo/p3.jpeg" alt="Photo 3" />
+      <img src="Photo/p4.jpeg" alt="Photo 4" />
+      <img src="Photo/p5.jpeg" alt="Photo 5" />
+      <img src="Photo/P6.jpg" alt="Photo 6"/>
+      <img src="Photo/P7.jpg" alt="Photo 7"/>
+      <img src="Photo/P8.jpg" alt="Photo 8" />
+      <img src="Photo/P9.jpg" alt="Photo 9" />
+      <img src="Photo/P10.jpg" alt="Photo 10" />
+      <img src="Photo/P11.jpg" alt="Photo 11"/> 
+      <img src="Photo/P12.jpg" alt="Photo 12"/>
+      <img src="Photo/P13.jpg" alt="Photo 13"/>
+      <img src="Photo/P14.jpg" alt="Photo 14" />
+      <img src="Photo/P15.jpg" alt="Photo 15" />
+      <img src="Photo/P16.jpg" alt="Photo 16" />
+      <img src="Photo/P17.jpg" alt="Photo 17"/> 
+      <img src="Photo/P18.jpg" alt="Photo 18"/>
+      <img src="Photo/P19.jpg" alt="Photo 19"/>
+      <img src="Photo/P20.jpg" alt="Photo 20" />
+      <img src="Photo/P21.jpg" alt="Photo 21" />
+      <img src="Photo/P22.jpg" alt="Photo 22" />
+      <img src="Photo/P23.jpg" alt="Photo 23"/>
+      <button class="AddPhoto" onclick="AddPhoto()">Add Photo</button>
+    </div>
+  </section>
+
+  <hr style="color:chocolate">
+  <section id="video" class="content-section">
+  <h2>Video</h2>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px; ">
+      <source src="VIDS/vid.mp4" type="video/mp4" />
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+      <source src="VIDS/vid2.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+      <source src="VIDS/vid3.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+    <source src="VIDS/vid4.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+    <source src="VIDS/vid5.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+    <source src="VIDS/vid6.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+    <source src="VIDS/vid7.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+    <source src="VIDS/vid8.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+    <source src="VIDS/vid9.mp4" type="video/mp4"/>
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+    <source src="VIDS/vid10.mp4" type="video/mp4"/>
+  </video>
+</section>
+
+<section id="video2" class="content-section">
+  <h2>TIKTOK VIDS</h2>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+      <source src="Tiktok Vids/Tikvid1.mp4" type="video/mp4" />
+    </video>
+    <video controls style="width: 200px; max-width: 300px; height: 200px; object-fit: fill; margin: 10px;">
+      <source src="Tiktok Vids/Tikvid2.mp4" type="video/mp4" />
+    </video>
+</section>
+
+<hr style="color:chocolate">
+
+  <section id="music" class="content-section">
+    <h2>Our Favorite Music</h2>
+    <p><b><i>Shan</i></b>'s Favorite music</p>
+    <audio controls style="color: #546585;">
+      <source src="Music/Shanmusic.mp3" type ="audio/mpeg" />
+    </audio>
+    <p>Others</p>
+    <audio controls style="color: #546585;">
+    <source src ="Music/ShanRock.mp3" type ="audio/mpeg">
+    </audio>
+    <p><b><i>Nicole</i></b>'s Favorite music</p>
+    <audio controls style="color:#546585">
+      <source src="Music/Nicolemusic.mp3" type ="audio/mpeg" />
+    </audio>
+  </section>
+  <hr style="color:chocolate">
+  <section id="anniversary" class="content-section">
+    <h2>Anniversary</h2>
+    <p>Enter your special date:</p>
+    <input type="text" id="anniversaryDate" placeholder="Ex: March 8, 2025" />
+    <button onclick="checkAnniversaryDate()" style="border-radius: 20px;">Check Date</button>
+    <p id="anniversaryMessage"></p>
+  </section>
+
+  <hr style="color:chocolate">
+  <section id="settings" class="content-section">
+    <h2>Settings</h2>
+    <p>Select your favorite game(s):</p>
+
+    <div id="settingsGames"> 
+      <button class="game-btn" onclick="selectGame('Spa')">Spa</button>
+      <button class="game-btn" onclick="selectGame('Farmer')">Farmer</button>
+      <button class="game-btn" onclick="selectGame('Zombie Tsunami')">Zombie Tsunami</button>
+      <button class="game-btn" onclick="selectGame('8 Ball Pool')">8 Ball Pool</button>
+    </div>
+    <div id="gameActivity"></div>
+  </section>
+</div>
+
+<div id="imgViewer" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:#00000081; justify-content:center; align-items:center; z-index:999; flex-direction:column; box-shadow:none;">
+  <button id="exitBut">&times;</button>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('exitBut').addEventListener('click', () => {
+      document.getElementById('imgViewer').style.display='none';
+    });
+    showProposal('Test User'); 
+    window.anniversaryCorrect = false;
+  });
+
+  function verifyUser() {
+  const name = document.getElementById('verifyName').value.trim().toLowerCase();
+  const birth = document.getElementById('verifyBirth').value.trim().toLowerCase();
+  
+  if (!name || !birth) {
+    alert("You haven't entered anything, please fill all the fields...");
+    return;
+  }
+
+  if ((name === "nicole" || name === "nicole jebulan") && birth === "may 2, 2006") {
+    showHomePage('Nicole');
+    return;
+  } 
+  
+  if ((name === "kristian" || name === "kristian amosco") && birth === "december 22, 2005") {
+    showHomePage('Kristian');
+    return;
+  }
+
+  alert("Since you're other, Let's proceed to the other page.");
+  window.location.href = 'Bond.html';
+}
+
+  function showHomePage(name) {
+    document.getElementById('verificationPage').style.display='none';
+    const container = document.getElementById('mainContent');
+    container.classList.add('show');
+    showProposal(name);
+  }
+
+  function showProposal(name) {
+    document.getElementById('proposalContainer').style.display='block';
+    document.querySelectorAll('.content-section').forEach(sec => {
+      sec.classList.remove('show');
+    });
+    document.getElementById('mainNav').classList.remove('show');
+
+    window.userName = name;
+    initProposal();
+  }
+
+  function initProposal() {
+    document.getElementById('proposalWelcome').innerHTML = `Hello, <b>${window.userName}</b>. Would you mind if I ask you to go on a date?`;
+    document.getElementById('question1').style.display='block';
+    document.getElementById('question2').style.display='none';
+    document.getElementById('question3').style.display='none';
+    document.getElementById('question4').style.display='none';
+    document.getElementById('finalSummary').style.display='none';
+    clearPreferences();
+    document.getElementById('dateTimeInput').value = '';
+    document.getElementById('meetPlace').value = '';
+    document.getElementById('userMessage').value = '';
+    answerStatus = null;
+    preferences = [];
+    window.proposalDateTime = '';
+  }
+
+  let answerStatus = null;
+  let preferences = [];
+
+  function answerQuestion(ans) {
+    answerStatus = ans;
+    if (ans === 'Yes') {
+      document.getElementById('question1').style.display='none';
+      document.getElementById('question2').style.display='block';
+    } else {
+      alert("It's okay. Maybe next time!");
+      closeProposal();
+    }
+  }
+
+  function togglePreference(pref) {
+    const index = preferences.indexOf(pref);
+    if (index === -1) {
+      if (preferences.length >=5) {
+        alert("You can select up to 5 options only.");
+        return;
+      }
+      preferences.push(pref);
+    } else {
+      preferences.splice(index,1);
+    }
+    updatePreferencesDisplay();
+  }
+
+  function updatePreferencesDisplay() {
+    document.getElementById('selectedPreferences').textContent = preferences.join(', ');
+  }
+
+  function clearPreferences() {
+    preferences = [];
+    document.getElementById('selectedPreferences').textContent = '';
+  }
+
+  function nextToSetDate() {
+    if (answerStatus !== 'Yes') {
+      alert("Please answer 'Yes' to proceed.");
+      return;
+    }
+    document.getElementById('question2').style.display='none';
+    document.getElementById('question3').style.display='block';
+  }
+
+  function nextToMeet() {
+    const dateTime = document.getElementById('dateTimeInput').value.trim();
+    if (!dateTime) {
+      alert('Please enter date and time.');
+      return;
+    }
+    window.proposalDateTime = dateTime;
+    document.getElementById('question3').style.display='none';
+    document.getElementById('question4').style.display='block';
+  }
+
+  function finalizeProposal() {
+    const meetPlace = document.getElementById('meetPlace').value.trim();
+    if (!meetPlace) {
+      alert('Please enter where we can meet.');
+      return;
+    }
+    document.getElementById('question4').style.display='none';
+    document.getElementById('finalSummary').style.display='block';
+
+    document.getElementById('summaryName').textContent=window.userName;
+    document.getElementById('summaryPlace').textContent=meetPlace;
+    document.getElementById('summaryPreferences').innerHTML = preferences.length > 0 ? preferences.map(p => `<li>${p}</li>`).join('') : '<li>No preferences selected</li>';
+    document.getElementById('summaryDateTime').textContent=window.proposalDateTime;
+  }
+
+  function finishProposal() {
+    closeProposal();
+    alert(`Proposal completed! Enjoy the main content.`);
+  }
+
+  function closeProposal() {
+    document.getElementById('proposalContainer').style.display='none';
+    document.querySelectorAll('.content-section').forEach(sec => {
+      sec.classList.add('show');
+    });
+    document.getElementById('mainNav').classList.add('show');
+  }
+
+  function showSection(sectionId) {
+    document.querySelectorAll('.content-section').forEach(sec => {
+      sec.classList.remove('show');
+    });
+    document.getElementById(sectionId).classList.add('show');
+  }
+
+  function showMessage() {
+  const messageDiv = document.getElementById('loveMessage');
+  const name = window.userName.toLowerCase();
+
+  if (name === "kristian" || name === "kristian amosco") {
+    messageDiv.innerHTML = "Hello mahal, I love you so much po by <b>Nicole</b> 😚";
+    messageDiv.style.display = 'block';
+  } else if (name === "nicole" || name === "nicole jebulan") {
+    messageDiv.innerHTML = "Hello mahal, I love you so much po by <b>Shandelier</b> 😚";
+    messageDiv.style.display = 'block';
+  }
+}
+
+  const imgs = document.querySelectorAll('.photo-template img');
+  const imgViewer = document.getElementById('imgViewer');
+
+  imgs.forEach(img => {
+    img.addEventListener('click', () => {
+      imgViewer.style.display = 'flex';
+      
+      Array.from(imgViewer.children).forEach(c => {
+        if (c.tagName === 'IMG') c.remove();
+      });
+      const cloneImg = img.cloneNode(true);
+      cloneImg.style.maxWidth = '80%';
+      cloneImg.style.maxHeight = '80%';
+      cloneImg.style.borderRadius = '10px';
+      imgViewer.appendChild(cloneImg);
+    });
+  });
+
+  document.getElementById('exitBut').addEventListener('click', () => {
+    document.getElementById('imgViewer').style.display='none';
+  });
+
+  function AddPhoto(){
+    
+    const add = 0;
+    document.getElementsByClassName('AddPhoto').value.trim();
+
+  }
+
+  function checkAnniversaryDate() {
+  const dateInput = document.getElementById('anniversaryDate').value.trim().toLowerCase();  // Convert user input to lowercase
+  const messageEl = document.getElementById('anniversaryMessage');
+
+  if (dateInput === "march 8, 2025"|| dateInput === "March 8, 2025")  
+  { 
+    messageEl.innerHTML = `Hello my <b>${window.userName}</b>! Let's make love po Mahal.<br> I love you so much my love 😚`;
+  } else if (!dateInput) {
+    alert("You haven't entered a date yet" + " " + window.userName);
+  } else {
+    messageEl.textContent = "ay ay kay nalimutan hayss :(";
+  }
+}
+
+  function selectGame(gameName) {
+    document.getElementById('gameActivity').innerHTML = `You selected <b>${gameName}</b>! Have fun playing!`;
+    alert("You will now be proceeding to Y8 to play your game");
+    if (gameName === 'Spa') {
+      alert(`Enjoy playing Spa ${window.userName}`);
+      window.location.href = "https://www.y8.com/search?kind=game&q=spa";
+      return;
+    } else if (gameName === 'Farmer') {
+      alert(`Enjoy playing Farm ${window.userName}`);
+      window.location.href = "https://www.y8.com/search?kind=game&q=farm";
+      return;
+    } else if (gameName === 'Zombie Tsunami') {
+      alert(`Enjoy playing Zombie Tsunami ${window.userName}`);
+      window.location.href = "https://www.y8.com/search?kind=game&q=zombie+tsunami";
+      return;
+    } else if (gameName === '8 Ball Pool') {
+      alert(`Enjoy playing 8 Ball Pool ${window.userName}`);
+      window.location.href = "https://www.y8.com/search?kind=game&q=8+ball+pool";
+      return;
+    }
+  }
+</script>
+
+</body>
+</html>
